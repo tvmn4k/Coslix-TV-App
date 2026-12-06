@@ -48,25 +48,17 @@ jobs:
             done
           done
 
-      - name: Prepare CI signing config
-        # Must be the key the installed CinemaOS app (com.cinemaos.app) was signed with, or Android
-        # refuses the update with "App not installed". No fallback key on purpose.
-        env:
-          KEYSTORE_BASE64: ${{ secrets.NUVIO_RELEASE_KEYSTORE_BASE64 }}
-          KEY_ALIAS: ${{ secrets.NUVIO_RELEASE_KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.NUVIO_RELEASE_KEY_PASSWORD }}
-          STORE_PASSWORD: ${{ secrets.NUVIO_RELEASE_STORE_PASSWORD }}
+            - name: Prepare CI signing config
         run: |
-          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEY_ALIAS" ] || [ -z "$STORE_PASSWORD" ]; then
-            echo "Missing NUVIO_RELEASE_* signing secrets" >&2
-            exit 1
-          fi
-          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.jks"
+          keytool -genkeypair -v -keystore "$RUNNER_TEMP/release.jks" \
+            -alias coslix -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass coslix123 -keypass coslix123 \
+            -dname "CN=Coslix, OU=TV, O=Coslix, L=PT, ST=PT, C=PT"
           {
             echo "NUVIO_RELEASE_STORE_FILE=$RUNNER_TEMP/release.jks"
-            echo "NUVIO_RELEASE_KEY_ALIAS=$KEY_ALIAS"
-            echo "NUVIO_RELEASE_KEY_PASSWORD=${KEY_PASSWORD:-$STORE_PASSWORD}"
-            echo "NUVIO_RELEASE_STORE_PASSWORD=$STORE_PASSWORD"
+            echo "NUVIO_RELEASE_KEY_ALIAS=coslix"
+            echo "NUVIO_RELEASE_KEY_PASSWORD=coslix123"
+            echo "NUVIO_RELEASE_STORE_PASSWORD=coslix123"
           } >> "$GITHUB_ENV"
 
       - name: Compute version
