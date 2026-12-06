@@ -3021,6 +3021,8 @@ private fun PlayerControlsOverlay(
 
             Spacer(modifier = Modifier.height(NuvioTheme.spacing.md))
 
+            var showBottomRow by remember { mutableStateOf(false) }
+
             if (!isLivePlayback) {
                 // Progress bar — always LTR regardless of locale
                 DisposableEffect(Unit) {
@@ -3031,6 +3033,18 @@ private fun PlayerControlsOverlay(
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
+                            .onPreviewKeyEvent { event ->
+                                if (event.nativeKeyEvent.action == KeyEvent.ACTION_DOWN &&
+                                    event.nativeKeyEvent.keyCode == KeyEvent.KEYCODE_DPAD_DOWN &&
+                                    !showBottomRow
+                                ) {
+                                    showBottomRow = true
+                                    onResetHideTimer()
+                                    true
+                                } else {
+                                    false
+                                }
+                            }
                             .onGloballyPositioned { coordinates ->
                                 val rootHeight = coordinates.findRootCoordinates().size.height
                                 if (rootHeight > 0) {
@@ -3055,8 +3069,10 @@ private fun PlayerControlsOverlay(
 
                 Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))
             } else {
+                showBottomRow = true
                 Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))
             }
+
 
             // Control buttons row — always LTR regardless of locale
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
