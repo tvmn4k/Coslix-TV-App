@@ -195,6 +195,88 @@ fun SettingsScreen(
     }.collectAsStateWithLifecycle(initialValue = ExperienceModeLoadState.Loading)
     val loadedExperienceMode = (experienceModeState as? ExperienceModeLoadState.Loaded)?.mode
     val experienceModeLoaded = experienceModeState is ExperienceModeLoadState.Loaded
+    var isPinUnlocked by rememberSaveable { mutableStateOf(false) }
+    var enteredPin by remember { mutableStateOf("") }
+    var pinError by remember { mutableStateOf(false) }
+    val requiredPin = "000000"
+
+    if (!isPinUnlocked) {
+        val firstButtonFocus = remember { FocusRequester() }
+        LaunchedEffect(Unit) {
+            firstButtonFocus.requestFocus()
+        }
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(NuvioTheme.colors.Background),
+            contentAlignment = Alignment.Center
+        ) {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
+                androidx.tv.material3.Text(
+                    text = "Introduza o PIN das Definições",
+                    style = androidx.tv.material3.MaterialTheme.typography.headlineMedium,
+                    color = NuvioTheme.colors.TextPrimary
+                )
+                androidx.tv.material3.Text(
+                    text = "• ".repeat(enteredPin.length) + "○ ".repeat(6 - enteredPin.length),
+                    style = androidx.tv.material3.MaterialTheme.typography.headlineLarge,
+                    color = if (pinError) androidx.compose.ui.graphics.Color.Red else NuvioTheme.colors.Accent
+                )
+                if (pinError) {
+                    androidx.tv.material3.Text(
+                        text = "PIN incorreto. Tente novamente.",
+                        color = androidx.compose.ui.graphics.Color.Red
+                    )
+                }
+                val rows = listOf(
+                    listOf("1", "2", "3"),
+                    listOf("4", "5", "6"),
+                    listOf("7", "8", "9"),
+                    listOf("Limpar", "0", "Apagar")
+                )
+                rows.forEachIndexed { rowIndex, rowItems ->
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        rowItems.forEachIndexed { colIndex, label ->
+                            val btnModifier = if (rowIndex == 0 && colIndex == 0) {
+                                Modifier.focusRequester(firstButtonFocus)
+                            } else {
+                                Modifier
+                            }
+                            androidx.tv.material3.Button(
+                                modifier = btnModifier,
+                                onClick = {
+                                    pinError = false
+                                    when (label) {
+                                        "Limpar" -> enteredPin = ""
+                                        "Apagar" -> if (enteredPin.isNotEmpty()) enteredPin = enteredPin.dropLast(1)
+                                        else -> {
+                                            if (enteredPin.length < 6) {
+                                                enteredPin += label
+                                                if (enteredPin.length == 6) {
+                                                    if (enteredPin == requiredPin) {
+                                                        isPinUnlocked = true
+                                                    } else {
+                                                        pinError = true
+                                                        enteredPin = ""
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            ) {
+                                androidx.tv.material3.Text(text = label)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return
+    }
 
     if (!experienceModeLoaded) {
         Box(
