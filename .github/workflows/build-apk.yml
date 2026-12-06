@@ -27,7 +27,6 @@ jobs:
           java-version: "17"
 
       - uses: gradle/actions/setup-gradle@v4
-
       - name: Prepare local properties
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
@@ -47,8 +46,7 @@ jobs:
               fi
             done
           done
-
-            - name: Prepare CI signing config
+      - name: Prepare CI signing config
         run: |
           keytool -genkeypair -v -keystore "$RUNNER_TEMP/release.jks" \
             -alias coslix -keyalg RSA -keysize 2048 -validity 10000 \
@@ -60,6 +58,7 @@ jobs:
             echo "NUVIO_RELEASE_KEY_PASSWORD=coslix123"
             echo "NUVIO_RELEASE_STORE_PASSWORD=coslix123"
           } >> "$GITHUB_ENV"
+
       - name: Apply custom PIN and COSLIX branding
         env:
           SECRET_PIN: ${{ secrets.SETTINGS_PIN }}
