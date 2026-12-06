@@ -63,8 +63,8 @@ fun UpdateBannerHost(
 
     // A newer release takes the banner; otherwise it can report the release that was just installed automatically.
     val update = state.update ?: state.installedUpdate
-    val showModal = state.showBanner && state.update != null && !state.showUnknownSourcesDialog
-    val showBanner = state.showBanner && update != null && state.update == null
+    val showModal = false
+    val showBanner = false
 
     Column(modifier = Modifier.fillMaxSize()) {
         AnimatedVisibility(
