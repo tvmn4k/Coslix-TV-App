@@ -3075,6 +3075,10 @@ private fun PlayerControlsOverlay(
 
 
             // Control buttons row — always LTR regardless of locale
+            if (showBottomRow) {
+                LaunchedEffect(Unit) {
+                    runCatching { playPauseFocusRequester.requestFocus() }
+                }
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
