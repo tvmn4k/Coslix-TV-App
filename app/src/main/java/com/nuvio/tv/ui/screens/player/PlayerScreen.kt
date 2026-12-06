@@ -3293,7 +3293,7 @@ private fun PlayerControlsOverlay(
                     }
 
                 }
-
+                
                 // Right side - time display, or the LIVE pill for live playback
                 if (isLivePlayback) {
                     PlayerLivePill()
@@ -3306,6 +3306,7 @@ private fun PlayerControlsOverlay(
     }
 
     if (showEngineSwitchConfirm) {
+
         val targetEngine = if (uiState.internalPlayerEngine == InternalPlayerEngine.MVP_PLAYER) {
             R.string.playback_engine_exoplayer
         } else {
