@@ -3023,6 +3023,8 @@ private fun PlayerControlsOverlay(
 
             var showBottomRow by remember { mutableStateOf(false) }
 
+            var showBottomRow by remember { mutableStateOf(false) }
+
             if (!isLivePlayback) {
                 // Progress bar — always LTR regardless of locale
                 DisposableEffect(Unit) {
@@ -3073,22 +3075,21 @@ private fun PlayerControlsOverlay(
                 Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))
             }
 
-
             // Control buttons row — always LTR regardless of locale
-            if (showBottomRow) {
-                LaunchedEffect(Unit) {
-                    runCatching { playPauseFocusRequester.requestFocus() }
-                }
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
+                if (showBottomRow) {
+                    LaunchedEffect(Unit) {
+                        runCatching { playPauseFocusRequester.requestFocus() }
+                    }
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
                     val hasEpisodeContext = uiState.currentSeason != null && uiState.currentEpisode != null
                     val hasSubtitleControl = uiState.subtitleTracks.isNotEmpty() || uiState.addonSubtitles.isNotEmpty()
                     val hasAudioControl = uiState.audioTracks.isNotEmpty()
