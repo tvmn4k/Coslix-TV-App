@@ -3293,10 +3293,12 @@ private fun PlayerControlsOverlay(
                     }
 
                 }
+            }
                 
                 // Right side - time display, or the LIVE pill for live playback
                 if (isLivePlayback) {
                     PlayerLivePill()
+
                 } else {
                     PlayerControlsTimeTextHost(viewModel = viewModel)
                 }
