@@ -223,7 +223,7 @@ fun SettingsScreen(
                 androidx.tv.material3.Text(
                     text = "• ".repeat(enteredPin.length) + "○ ".repeat(6 - enteredPin.length),
                     style = androidx.tv.material3.MaterialTheme.typography.headlineLarge,
-                    color = if (pinError) androidx.compose.ui.graphics.Color.Red else NuvioTheme.colors.Accent
+                    color = if (pinError) androidx.compose.ui.graphics.Color.Red else NuvioTheme.colors.Primary
                 )
                 if (pinError) {
                     androidx.tv.material3.Text(
