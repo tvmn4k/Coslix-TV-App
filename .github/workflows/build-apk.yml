@@ -60,6 +60,15 @@ jobs:
             echo "NUVIO_RELEASE_KEY_PASSWORD=coslix123"
             echo "NUVIO_RELEASE_STORE_PASSWORD=coslix123"
           } >> "$GITHUB_ENV"
+      - name: Apply custom PIN and COSLIX branding
+        env:
+          SECRET_PIN: ${{ secrets.SETTINGS_PIN }}
+        run: |
+          if [ -n "$SECRET_PIN" ]; then
+            sed -i "s/val requiredPin = \"000000\"/val requiredPin = \"$SECRET_PIN\"/g" app/src/main/java/com/nuvio/tv/ui/screens/settings/SettingsScreen.kt
+          fi
+          find app/src/main/res/values* -name "strings.xml" -exec sed -i 's/CinemaOS/COSLIX/g' {} +
+          find app/src/main/java -type f -name "*.kt" -exec sed -i 's/"CinemaOS/"COSLIX/g' {} +
 
       - name: Compute version
         run: |
