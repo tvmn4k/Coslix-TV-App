@@ -3023,8 +3023,6 @@ private fun PlayerControlsOverlay(
 
             var showBottomRow by remember { mutableStateOf(false) }
 
-            var showBottomRow by remember { mutableStateOf(false) }
-
             if (!isLivePlayback) {
                 // Progress bar — always LTR regardless of locale
                 DisposableEffect(Unit) {
